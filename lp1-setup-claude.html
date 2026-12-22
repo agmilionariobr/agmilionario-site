@@ -342,9 +342,31 @@ dialog.zoom button{position:fixed;top:18px;right:18px;width:44px;height:44px;bor
 .gift{margin-top:24px;padding:26px;border-radius:16px;border:1px dashed rgba(1,201,240,.35);background:rgba(1,201,240,.04)}
 .gift h3{font-size:17px;display:flex;align-items:center;gap:10px}
 .gift h3 svg{width:20px;height:20px;color:var(--cyan)}
-.gift ol{margin:14px 0 0 22px;display:grid;gap:8px;font-size:15px}
-.gift li{padding-left:4px;color:var(--t2)}.gift li b{display:block;color:var(--t1);font-size:15.5px;margin-bottom:2px}
-.gift li::marker{color:var(--cyan);font-weight:700}
+.bn-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.bn{display:flex;align-items:center;gap:20px;padding:18px 18px 18px 22px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.bk{flex:none;width:86px;height:116px;perspective:700px}
+.bk-c{position:relative;width:100%;height:100%;border-radius:3px 9px 9px 3px;padding:12px 10px 10px 16px;display:flex;flex-direction:column;gap:7px;color:#fff;
+  transform:rotateY(-24deg);transform-origin:left center;transition:transform .6s var(--ease);
+  box-shadow:inset 4px 0 0 rgba(0,0,0,.22),inset 6px 0 8px -4px rgba(255,255,255,.35),10px 14px 26px -8px rgba(0,0,0,.75),5px 0 0 -1px #e9eef5,6px 2px 0 -1px #c9d2de}
+.bk-c:before{content:"";position:absolute;left:7px;top:0;bottom:0;width:1px;background:rgba(255,255,255,.25)}
+.bk-c:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.28),transparent 38%);pointer-events:none}
+.bn:hover .bk-c{transform:rotateY(-8deg)}
+.bk-t{white-space:nowrap;font-size:7.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:3px 5px;border-radius:3px;background:rgba(255,255,255,.2);align-self:flex-start}
+.bk-c b{font-size:11.5px;line-height:1.15;letter-spacing:-.01em;font-weight:700}
+.bk-c img{margin-top:auto;width:24px;height:auto;opacity:.9}
+.bk.b1 .bk-c{background:linear-gradient(150deg,#01c9f0,#07739e)}
+.bk.b2 .bk-c{background:linear-gradient(150deg,#ebf5e0,#7fe3f7);color:var(--navy)}
+.bk.b2 .bk-t{background:rgba(9,9,43,.12)}
+.bk.b3 .bk-c{background:linear-gradient(150deg,#0a8fc2,#09092b)}
+.bk.b4 .bk-c{background:linear-gradient(150deg,#7fe3f7,#01c9f0 55%,#07739e);color:var(--navy)}
+.bk.b4 .bk-t{background:rgba(9,9,43,.12)}
+.bk.b2 .bk-c b,.bk.b4 .bk-c b,.bk.b2 .bk-t,.bk.b4 .bk-t{color:#09092b}
+.bk.b2 .bk-c img,.bk.b4 .bk-c img{filter:brightness(0);opacity:.55}
+.bk-c b{color:inherit}
+.bn-x{min-width:0}
+.bn-n{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+.bn-x b{display:block;color:var(--t1);font-size:16px;margin:4px 0 4px;letter-spacing:-.01em}
+.bn-x p{font-size:14px;line-height:1.5;color:var(--t2)}
 .price{text-align:center;margin-top:48px}
 .price .old{font-size:15px;color:var(--t3)}
 .price .now{font-size:clamp(84px,10vw,132px);font-weight:500;letter-spacing:-.06em;line-height:1;color:var(--t1);margin-top:8px}
@@ -472,6 +494,8 @@ footer a{color:var(--t2)}
   .lead-p,.big-words,.bridge,h2{margin-left:auto;margin-right:auto}
   .bridge{border-left:0;padding-left:0;margin-top:32px}
   .cta-wrap{align-items:center;margin-top:30px}.cta-wrap .cta{width:100%}
+  .bn-grid{grid-template-columns:1fr}.gift{padding:22px 14px}.bn{padding:14px;gap:14px}.bn-x p{font-size:13.5px}
+  .bk{width:70px;height:96px}.bk-c{padding:10px 8px 8px 13px}.bk-c b{font-size:9.5px}.bk-t{font-size:6px;letter-spacing:.1em;padding:3px 4px}
   .hero-cta{align-items:center}
   footer{padding-bottom:130px}
   footer .wrap{flex-direction:column;text-align:center}
@@ -824,12 +848,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </ul>
         <div class="gift">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>E você ainda ganha de presente</h3>
-          <ol>
-            <li><b>Questionário de onboarding do cliente</b>Perguntas prontas para mandar ao cliente. As respostas já preenchem a pasta dele.</li>
-            <li><b>Checklist anti-besteira</b>O que conferir antes de usar e como voltar atrás se algo sair errado.</li>
-            <li><b>Mensagens prontas de aprovação</b>Textos para enviar o calendário ao cliente e registrar o que ele aprovou.</li>
-            <li><b>30 ideias de pauta para 9 nichos</b>Estética, odontologia, imobiliária e mais, para o primeiro calendário sair rápido.</li>
-          </ol>
+          <div class="bn-grid">
+            <div class="bn" data-r style="--d:0.00s">
+              <div class="bk b1" aria-hidden="true"><div class="bk-c"><span class="bk-t">Bônus 01</span><b>Questionário de Onboarding</b><img src="/setup-claude/simbolo.svg" alt="" width="28" height="17" /></div></div>
+              <div class="bn-x"><span class="bn-n">Bônus 01</span><b>Questionário de onboarding do cliente</b><p>Perguntas prontas para mandar ao cliente. As respostas já preenchem a pasta dele.</p></div>
+            </div>
+            <div class="bn" data-r style="--d:0.08s">
+              <div class="bk b2" aria-hidden="true"><div class="bk-c"><span class="bk-t">Bônus 02</span><b>Checklist Anti-Besteira</b><img src="/setup-claude/simbolo.svg" alt="" width="28" height="17" /></div></div>
+              <div class="bn-x"><span class="bn-n">Bônus 02</span><b>Checklist anti-besteira</b><p>O que conferir antes de usar e como voltar atrás se algo sair errado.</p></div>
+            </div>
+            <div class="bn" data-r style="--d:0.16s">
+              <div class="bk b3" aria-hidden="true"><div class="bk-c"><span class="bk-t">Bônus 03</span><b>Mensagens de Aprovação</b><img src="/setup-claude/simbolo.svg" alt="" width="28" height="17" /></div></div>
+              <div class="bn-x"><span class="bn-n">Bônus 03</span><b>Mensagens prontas de aprovação</b><p>Textos para enviar o calendário ao cliente e registrar o que ele aprovou.</p></div>
+            </div>
+            <div class="bn" data-r style="--d:0.24s">
+              <div class="bk b4" aria-hidden="true"><div class="bk-c"><span class="bk-t">Bônus 04</span><b>30 Pautas para 9 Nichos</b><img src="/setup-claude/simbolo.svg" alt="" width="28" height="17" /></div></div>
+              <div class="bn-x"><span class="bn-n">Bônus 04</span><b>30 ideias de pauta para 9 nichos</b><p>Estética, odontologia, imobiliária e mais, para o primeiro calendário sair rápido.</p></div>
+            </div>
+          </div>
         </div>
         <div class="price">
           <div class="old"><span class="ph">[Opcional: De R$ XXX]</span> por apenas</div>
