@@ -396,9 +396,9 @@ dialog.zoom button{position:fixed;top:18px;right:18px;width:44px;height:44px;bor
 .author:hover .portrait img{transform:scale(1.08)}
 .portrait:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,43,.05) 30%,rgba(9,9,43,.55) 72%,#0b0b2e 100%),linear-gradient(90deg,rgba(7,115,158,.25),transparent 60%);mix-blend-mode:normal}
 .portrait .ph-box{position:absolute;inset:24px;border-radius:16px}
-.portrait .name{position:absolute;z-index:2;left:30px;bottom:24px}
-.portrait .name h3{font-size:30px;letter-spacing:-.03em}
-.portrait .name span{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+.portrait .name{position:absolute;z-index:2;left:24px;bottom:16px}
+.portrait .name h3{font-size:22px;letter-spacing:-.02em}
+.portrait .name span{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
 .a-body{padding:28px 30px 34px;font-size:16px}
 .ig{display:inline-flex;margin-top:16px;font-size:14px;text-decoration:none;color:var(--cyan)}
 
@@ -492,6 +492,8 @@ footer a{color:var(--t2)}
   .anti{padding:8px 0 56px}
   .agit-grid+.agit-grid{margin-top:48px}
   .t-grid,.compare,.authors,.deliv{margin-top:36px}
+  .portrait{overflow:visible}.portrait img{transform:none;border-radius:var(--r) var(--r) 0 0}.author:hover .portrait img{transform:none}.portrait:after{border-radius:var(--r) var(--r) 0 0}
+  .portrait .name{top:100%;bottom:auto;left:30px;right:30px;padding-top:20px}.author .a-body{padding-top:78px}
   .prints{margin-top:24px;scroll-snap-type:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .prints::-webkit-scrollbar{display:none}
   .m-grid{margin-top:28px}
@@ -917,7 +919,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </article>
       <article class="card author" data-r style="--d:.12s">
         <div class="portrait">
-          <img src="/setup-claude/juan-ramirez.jpg" alt="Juan Corradi" width="629" height="1100" loading="lazy" />
+          <img style="object-position:50% 0%" src="/setup-claude/juan-ramirez.jpg" alt="Juan Corradi" width="629" height="1100" loading="lazy" />
           <div class="name"><span>Anúncios e atendimento com IA</span><h3>Juan Corradi</h3></div>
         </div>
         <div class="a-body">
